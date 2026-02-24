@@ -1,0 +1,6 @@
+{
+  "name": "lk-pdf-worker",
+  "dependencies": {
+    "puppeteer": "^22.6.0"
+  }
+}

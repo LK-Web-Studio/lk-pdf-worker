@@ -1,0 +1,31 @@
+name: LK PDF Engine
+on:
+  repository_dispatch:
+    types: [gerar_pdf]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Install Puppeteer
+        run: npm install
+        
+      - name: Generate PDF
+        run: node engine.js
+        env:
+          HTML_CONTENT: ${{ github.event.client_payload.html }}
+          FILE_NAME: ${{ github.event.client_payload.filename }}
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-result
+          path: "*.pdf"
+          retention-days: 1 # Deleta em 24h para não ocupar espaço
